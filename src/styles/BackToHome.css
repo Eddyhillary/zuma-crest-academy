@@ -1,0 +1,31 @@
+.back-to-home {
+  position: fixed;
+  right: 25px;
+  bottom: 30px;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: var(--primary-color);
+  color: var(--white);
+
+  border: 2px solid var(--secondary-color);
+  border-radius: 50%;
+
+  font-size: 22px;
+  text-decoration: none;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+
+  transition: 0.3s;
+}
+
+.back-to-home:hover {
+  background: var(--secondary-color);
+  transform: scale(1.1);
+}

@@ -1,0 +1,332 @@
+/* Main Landing Page */
+
+.landing-shell {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* HEADER */
+
+.landing-header {
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 10px 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* School Brand */
+
+.landing-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.school-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.landing-brand h2 {
+  margin: 0;
+  font-family: var(--heading);
+  color: var(--white);
+}
+
+.landing-brand p {
+  margin: 5px 0 0;
+  font-size: 10px;
+  color: var(--light-text);
+}
+
+/* Navigation Bar */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-left: 60px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.navbar a:hover {
+  color: var(--secondary-color);
+}
+
+/* Send Mail Button */
+.mail-button {
+  justify-self: end;
+  text-decoration: none;
+  padding: 11px 20px;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  border: 1px solid var(--secondary-color);
+  font-size: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.mail-button:hover {
+  opacity: 0.85;
+}
+
+/* HERO SECTION */
+
+.landing-hero {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+  margin: 15px;
+  max-width: 1184px;
+  min-height: 490px;
+  border-radius: 10px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: heroSlide 1s ease;
+}
+
+/* First Image */
+
+.hero-slide-1 {
+  background-image: url('/maitama-campus.jpg');
+}
+
+/* Second Image */
+
+.hero-slide-2 {
+  background-image: url('/hero2.jpg');
+}
+
+/* Third Image */
+
+.hero-slide-3 {
+  background-image: url('/hero3.jpg');
+}
+
+/* Image Overlay */
+
+.landing-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    var(--hero-overlay, rgba(16, 29, 22, 0.90)),
+    var(--hero-overlay-light, rgba(16, 29, 22, 0.20))
+  );
+
+  z-index: 0;
+}
+
+/* Slider Animation */
+
+@keyframes heroSlide {
+  from {
+    opacity: 0.4;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Hero Content */
+
+.landing-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px;
+  max-width: 720px;
+  color: var(--white);
+}
+
+.landing-hero-content span {
+  color: var(--secondary-color);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.landing-hero-content h1 {
+  font-family: var(--heading);
+  font-size: 45px;
+  margin: 12px 0;
+  color: var(--white);
+}
+
+.landing-hero-content p {
+  line-height: 1.6;
+  color: var(--light-text);
+}
+
+/* Hero Buttons */
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.hero-buttons button {
+  padding: 10px 15px;
+  border: 1px solid var(--secondary-color);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.hero-buttons button:first-child {
+  background: var(--secondary-color);
+  color: var(--primary-color);
+}
+
+.hero-buttons button:last-child {
+  background: transparent;
+  color: var(--white);
+}
+
+.hero-buttons button:hover {
+  opacity: 0.85;
+}
+
+/* Slider Indicators */
+
+.hero-indicators {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  right: 25px;
+  display: flex;
+  gap: 10px;
+}
+
+.hero-indicators button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--light-text);
+  cursor: pointer;
+}
+
+.hero-indicators button.active {
+  background: var(--secondary-color);
+  transform: scale(1.3);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1100px) {
+  .landing-header {
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+  }
+
+  .navbar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .mail-button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .landing-brand {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .navbar {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .landing-hero {
+    margin: 16px;
+    min-height: 450px;
+  }
+
+  .landing-hero-content {
+    padding: 24px;
+  }
+
+  .landing-hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-brand h2 {
+    font-size: 18px;
+  }
+
+  .landing-brand p {
+    font-size: 10px;
+  }
+
+  .school-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .navbar {
+    gap: 14px;
+  }
+
+  .navbar a {
+    font-size: 13px;
+  }
+
+  .landing-hero-content h1 {
+    font-size: 28px;
+  }
+}
