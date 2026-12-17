@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
+
 import "../styles/LoginPage.css";
+
 import BackToHome from "../components/BackToHome";
 import "../styles/BackToHome.css";
 
@@ -134,14 +136,32 @@ export default function LoginPage() {
                   }}
                 >
                   {showPassword ? (
-                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="21"
+                      height="21"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M3 3l18 18" />
                       <path d="M10.6 10.6a2 2 0 002.8 2.8" />
                       <path d="M9.9 5.2A11 11 0 0121 12a11 11 0 01-3.2 4.3" />
                       <path d="M6.2 6.2A11 11 0 003 12a11 11 0 0018 0" />
                     </svg>
                   ) : (
-                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="21"
+                      height="21"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
                       <circle cx="12" cy="12" r="3" />
                     </svg>

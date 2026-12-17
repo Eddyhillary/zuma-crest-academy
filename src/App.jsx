@@ -6,7 +6,8 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import AuthProvider from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 
 import Header from "./components/Header";
 
@@ -77,22 +78,17 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* PUBLIC WEBSITE */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<LandingPage />} />
-
             <Route path="/about" element={<About />} />
-
             <Route path="/contact" element={<Contact />} />
           </Route>
 
-          {/* DASHBOARD NAVIGATION */}
           <Route
             path="/dashboard"
             element={<DashboardRedirect />}
           />
 
-          {/* AUTHENTICATION PAGES */}
           <Route
             path="/portal/login"
             element={<LoginPage />}
@@ -113,7 +109,6 @@ function App() {
             element={<RegistrationPage />}
           />
 
-          {/* ADMIN DASHBOARD */}
           <Route element={<ProtectedRoute allowedRole="admin" />}>
             <Route
               path="/portal/admin"
@@ -121,7 +116,6 @@ function App() {
             />
           </Route>
 
-          {/* TEACHER DASHBOARD */}
           <Route element={<ProtectedRoute allowedRole="teacher" />}>
             <Route
               path="/portal/teacher"
@@ -129,7 +123,6 @@ function App() {
             />
           </Route>
 
-          {/* STUDENT DASHBOARD */}
           <Route element={<ProtectedRoute allowedRole="student" />}>
             <Route
               path="/portal/student"
@@ -137,7 +130,6 @@ function App() {
             />
           </Route>
 
-          {/* UNKNOWN ROUTES */}
           <Route
             path="*"
             element={<Navigate to="/" replace />}

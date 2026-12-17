@@ -1,7 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
-export default function LogoutButton({ className = "logout-button" }) {
+export default function LogoutButton({
+  className = "logout-button",
+}) {
   const { logout } = useAuth();
   const navigate = useNavigate();
 
