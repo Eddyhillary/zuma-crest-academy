@@ -1,5 +1,5 @@
 import { useState } from "react";
-import AuthContext from "./authContext";
+import AuthContext from "./authContextValue";
 
 function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -17,7 +17,6 @@ function AuthProvider({ children }) {
     localStorage.getItem("zumaToken")
   );
 
-  // LOGIN FUNCTION
   const login = async (identifier, password) => {
     const savedUsers = JSON.parse(
       localStorage.getItem("zumaMockUsers") || "[]"
@@ -25,12 +24,10 @@ function AuthProvider({ children }) {
 
     const enteredIdentifier = identifier.trim().toLowerCase();
 
-    const foundUser = savedUsers.find((account) => {
-      return (
-        account.email?.toLowerCase() === enteredIdentifier ||
-        account.username?.toLowerCase() === enteredIdentifier
-      );
-    });
+    const foundUser = savedUsers.find((account) =>
+      account.email?.toLowerCase() === enteredIdentifier ||
+      account.username?.toLowerCase() === enteredIdentifier
+    );
 
     if (!foundUser || foundUser.password !== password) {
       throw new Error("Incorrect username, email or password.");
@@ -44,7 +41,6 @@ function AuthProvider({ children }) {
       role: foundUser.role,
     };
 
-    // Temporary frontend demonstration token
     const mockToken = `zuma-demo-${foundUser.id}`;
 
     setUser(safeUser);
@@ -56,7 +52,6 @@ function AuthProvider({ children }) {
     return safeUser;
   };
 
-  // LOGOUT FUNCTION
   const logout = () => {
     setUser(null);
     setToken(null);

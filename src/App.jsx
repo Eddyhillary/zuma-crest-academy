@@ -34,7 +34,7 @@ function PublicLayout() {
   );
 }
 
-// SEND USERS TO THEIR OWN DASHBOARD
+// DASHBOARD REDIRECT
 function DashboardRedirect() {
   const { user } = useAuth();
 
@@ -57,7 +57,7 @@ function DashboardRedirect() {
   return <Navigate to="/portal/login" replace />;
 }
 
-// PROTECT DASHBOARD ROUTES
+// PROTECTED ROUTES
 function ProtectedRoute({ allowedRole }) {
   const { user } = useAuth();
 
@@ -72,23 +72,26 @@ function ProtectedRoute({ allowedRole }) {
   return <Outlet />;
 }
 
-// MAIN APP
+// MAIN APPLICATION
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          {/* PUBLIC WEBSITE */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<LandingPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Route>
 
+          {/* DASHBOARD REDIRECT */}
           <Route
             path="/dashboard"
             element={<DashboardRedirect />}
           />
 
+          {/* AUTHENTICATION */}
           <Route
             path="/portal/login"
             element={<LoginPage />}
@@ -109,6 +112,7 @@ function App() {
             element={<RegistrationPage />}
           />
 
+          {/* ADMIN */}
           <Route element={<ProtectedRoute allowedRole="admin" />}>
             <Route
               path="/portal/admin"
@@ -116,6 +120,7 @@ function App() {
             />
           </Route>
 
+          {/* TEACHER */}
           <Route element={<ProtectedRoute allowedRole="teacher" />}>
             <Route
               path="/portal/teacher"
@@ -123,6 +128,7 @@ function App() {
             />
           </Route>
 
+          {/* STUDENT */}
           <Route element={<ProtectedRoute allowedRole="student" />}>
             <Route
               path="/portal/student"
@@ -130,6 +136,7 @@ function App() {
             />
           </Route>
 
+          {/* UNKNOWN ROUTES */}
           <Route
             path="*"
             element={<Navigate to="/" replace />}

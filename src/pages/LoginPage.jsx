@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
 import "../styles/LoginPage.css";
-
 import BackToHome from "../components/BackToHome";
 import "../styles/BackToHome.css";
 
@@ -48,7 +47,9 @@ export default function LoginPage() {
         setError("Your account has an unrecognised role.");
       }
     } catch (err) {
-      setError(err.message || "Unable to sign in. Please try again.");
+      setError(
+        err.message || "Unable to sign in. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -79,10 +80,16 @@ export default function LoginPage() {
 
             <h2>Sign in to your account</h2>
 
-            <p>Enter your login details to access the school portal.</p>
+            <p>
+              Enter your login details to access the school portal.
+            </p>
           </div>
 
-          {error && <div className="login-error">{error}</div>}
+          {error && (
+            <div className="login-error">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit}>
             <div className="login-input-group">
@@ -102,7 +109,9 @@ export default function LoginPage() {
             </div>
 
             <div className="login-input-group">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">
+                Password
+              </label>
 
               <div style={{ position: "relative" }}>
                 <input
@@ -113,14 +122,21 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
                   required
-                  style={{ paddingRight: "48px", width: "100%" }}
+                  style={{
+                    paddingRight: "48px",
+                    width: "100%",
+                  }}
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  title={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword ? "Hide password" : "Show password"
+                  }
+                  title={
+                    showPassword ? "Hide password" : "Show password"
+                  }
                   style={{
                     position: "absolute",
                     right: "12px",
